@@ -68,7 +68,7 @@ class PackageController extends Controller
         }
         $this->saveImages($request, $package);
 
-        return redirect()->route('admin.dashboard')->with('status', 'Package updated.');
+        return redirect()->route('admin.packages.index')->with('status', 'Package updated.');
     }
 
     public function destroy(Package $package)
