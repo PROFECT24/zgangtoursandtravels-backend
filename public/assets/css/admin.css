@@ -109,3 +109,10 @@
 .package-row-icon.danger:hover { border-color:#e4b5be; background:#fff1f3; }
 .package-row-icon svg { display:block; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 @media(max-width:620px) { .package-list-toolbar { align-items:stretch; flex-direction:column; }.package-list-toolbar .admin-search { width:100%; } }
+
+/* Admin login: full viewport photo with a centered card. */
+.admin-login{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:24px}
+.admin-login-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(#20101666,#20101666),url('/assets/images/hero.jpg') center/cover no-repeat}
+.admin-login-side{width:100%;display:grid;place-items:center;padding:0}
+.admin-login-card{width:min(390px,100%)}
+@media(max-width:620px){.admin-login{grid-template-columns:1fr}.admin-login-art{display:block}}
