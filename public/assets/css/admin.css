@@ -116,3 +116,8 @@
 .admin-login-side{width:100%;display:grid;place-items:center;padding:0}
 .admin-login-card{width:min(390px,100%)}
 @media(max-width:620px){.admin-login{grid-template-columns:1fr}.admin-login-art{display:block}}
+
+/* Keep the login content in one full-width grid cell. */
+.admin-login{grid-template-columns:minmax(0,1fr)}
+.admin-login-side{grid-column:1/-1}
+
