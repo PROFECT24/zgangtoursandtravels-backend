@@ -60,8 +60,7 @@
     </div>
 
     <div class="admin-card">
-        <h2>Highlights and itinerary</h2>
-        <label>Highlights, one per line<textarea name="highlights" rows="5" placeholder="Hornbill Festival performances at Kisama Heritage Village">{{ old('highlights', $asLines($package->highlights)) }}</textarea></label>
+        <h2>Itinerary</h2>
         <label>Itinerary, one day per line<textarea name="itinerary" rows="9" placeholder="Day 1: Arrival in Dimapur &amp; Transfer to Kohima | Traditional welcome and scenic drive into the Naga hills.">{{ old('itinerary', $asLines($package->itinerary)) }}</textarea><small>Format each line as: Day 1: Title | Details. The text after the separator is optional.</small></label>
     </div>
 

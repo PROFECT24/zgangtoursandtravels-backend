@@ -102,7 +102,6 @@ class PackageController extends Controller
             'gallery_media_ids.*' => 'integer|exists:media,id',
             'remove_image_ids' => 'nullable|array',
             'remove_image_ids.*' => 'integer',
-            'highlights' => 'nullable|string',
             'itinerary' => 'nullable|string',
             'inclusions' => 'nullable|string',
             'exclusions' => 'nullable|string',
@@ -115,7 +114,7 @@ class PackageController extends Controller
         ]);
 
         unset($data['cover_upload'], $data['cover_media_id'], $data['remove_cover'], $data['gallery_uploads'], $data['gallery_media_ids'], $data['remove_image_ids']);
-        foreach (['highlights', 'itinerary', 'inclusions', 'exclusions', 'faqs'] as $field) {
+        foreach (['itinerary', 'inclusions', 'exclusions', 'faqs'] as $field) {
             $data[$field] = array_values(array_filter(array_map(
                 'trim',
                 preg_split('/\r?\n/', $data[$field] ?? '')
