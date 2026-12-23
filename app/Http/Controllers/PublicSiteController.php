@@ -1,0 +1,17 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\Package;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\WebsiteSetting;use App\Models\HomepageSection;use App\Models\Destination;use App\Models\Testimonial;use App\Models\Media;use App\Models\GalleryItem;
+class PublicSiteController extends Controller {
+ public function home(){ $packages=Package::where('published',true)->orderByDesc('featured')->get();$settings=WebsiteSetting::pluck('value','key');$sections=HomepageSection::get()->keyBy('key');foreach(['about-details','packages','gallery','quote','contact'] as $key)if(!$sections->has($key))$sections->put($key,new HomepageSection(['key'=>$key,'visible'=>true]));$destinations=collect();$testimonials=Testimonial::where('published',true)->get();$galleryMedia=GalleryItem::with('media')->orderBy('sort_order')->get()->pluck('media')->filter();if($galleryMedia->isEmpty())$galleryMedia=Media::where('mime_type','like','image/%')->where('path','like','%gallery-%')->orderBy('id')->get();return view('welcome',compact('packages','settings','sections','destinations','testimonials','galleryMedia')); }
+ public function packagesIndex(){ $packages=Package::where('published',true)->orderByDesc('featured')->latest()->paginate(6); $settings=WebsiteSetting::pluck('value','key'); return view('packages.index',compact('packages','settings')); }
+ public function package(Package $package){ abort_unless($package->published,404); $package->load('images'); $settings=WebsiteSetting::pluck('value','key'); return view('packages.show',compact('package','settings')); }
+ public function sitemap(){return response()->view('sitemap',['packages'=>Package::where('published',true)->get()])->header('Content-Type','application/xml');}
+ public function testimonialsFeed(){return response()->json(Testimonial::where('published',true)->latest()->get(['name','location','quote','rating']));}
+ public function publicSettings(){return response()->json(['instagram'=>WebsiteSetting::where('key','instagram')->value('value') ?: 'https://www.instagram.com/zgangtoursandtravels/']);}
+ public function quote(Request $r){$v=$r->validate(['name'=>'required|string|min:2|max:100','phone'=>'required|string|regex:/^\+?[0-9][0-9\s-]{6,16}$/','email'=>'nullable|email|max:255','destination'=>'nullable|string|max:180','travel_date'=>'nullable|date','travellers'=>'required|integer|min:1|max:50','message'=>'nullable|string|max:1000']);$text="New quote request from website\nName: {$v['name']}\nPhone: {$v['phone']}\nEmail: ".($v['email']??'-')."\nDestination: ".($v['destination']??'Not decided')."\nTravel date: ".($v['travel_date']??'Flexible')."\nTravellers: {$v['travellers']}\nTell us about your trip: ".($v['message']??'Not provided');$number=preg_replace('/\D/','',WebsiteSetting::where('key','whatsapp')->value('value')?:'916003604350');return redirect()->away('https://wa.me/'.$number.'?text='.urlencode($text));}
+ public function login(Request $r){$data=$r->validate(['email'=>'required|email','password'=>'required']); if(!Auth::attempt($data,$r->boolean('remember'))) return back()->withErrors(['email'=>'These credentials do not match our records.']); $r->session()->regenerate(); return redirect()->intended(route('admin.dashboard'));}
+ public function logout(Request $r){Auth::logout();$r->session()->invalidate();$r->session()->regenerateToken();return redirect()->route('home');}
+}
