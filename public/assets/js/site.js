@@ -71,8 +71,8 @@
 
   /* ---------- Overlays: mobile menu and gallery lightbox ---------- */
   var menu = $("#zg-menu"), lightbox = $("#zg-lightbox"), galleryModal = $("#gallery-more-modal"), lastFocus = null;
-  function openOverlay(el) { lastFocus = document.activeElement; el.hidden = false; document.body.style.overflow = "hidden"; $("[data-close]", el).focus(); }
-  function closeOverlay(el) { el.hidden = true; document.body.style.overflow = [menu, lightbox, galleryModal].some(function (overlay) { return overlay && !overlay.hidden; }) ? "hidden" : ""; if (lastFocus) lastFocus.focus(); }
+  function openOverlay(el) { lastFocus = document.activeElement; el.hidden = false; document.body.style.overflow = "hidden"; if (el === galleryModal) document.body.classList.add("gallery-modal-open"); $("[data-close]", el).focus(); }
+  function closeOverlay(el) { el.hidden = true; if (el === galleryModal) document.body.classList.remove("gallery-modal-open"); document.body.style.overflow = [menu, lightbox, galleryModal].some(function (overlay) { return overlay && !overlay.hidden; }) ? "hidden" : ""; if (lastFocus) lastFocus.focus(); }
   [menu, lightbox, galleryModal].filter(Boolean).forEach(function (el) {
     el.addEventListener("click", function (e) { if (e.target === el || e.target.hasAttribute("data-close")) closeOverlay(el); });
   });

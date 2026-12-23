@@ -1348,6 +1348,7 @@
 .zg-select option { color: var(--foreground); background: var(--card); }
 .zg-overlay { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.8); }
 .zg-overlay[hidden] { display: none; }
+body.gallery-modal-open .min-h-screen>header { visibility: hidden; }
 .zg-x { position: absolute; top: 1rem; right: 1rem; width: 2rem; height: 2rem; border: 0; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--secondary); }
 .zg-round { top: 1.25rem; right: 1.25rem; z-index: 2; border-radius: 9999px; background: var(--card); box-shadow: var(--shadow-card); }
 .zg-menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 18rem; max-width: 85vw; background: var(--background); box-shadow: -10px 0 30px rgb(0 0 0 / 0.2); }
@@ -1450,8 +1451,8 @@
 #contact:before{content:none!important}
 #contact:before,.zg-testimonials:before{content:none!important}.min-h-screen{position:relative;background:#fff7f3}.min-h-screen:before{content:'🌸  🌸\A🌸     🌸';white-space:pre;position:absolute;z-index:1;left:-1.5rem;top:5rem;color:#ee91a4;font-size:4rem;line-height:1.05;transform:rotate(-8deg);opacity:.52;filter:saturate(.85);pointer-events:none}.min-h-screen #about,.min-h-screen #packages,.min-h-screen #quote,.min-h-screen .zg-testimonials,.min-h-screen #contact{background:#fff7f3!important;background-image:none!important}
 .min-h-screen:before,.min-h-screen:after{content:'🌸\A\A🌸\A\A🌸\A\A🌸'!important;white-space:pre;position:absolute;z-index:1;top:3rem;height:calc(100% - 3rem);color:#ee91a4;font-size:3.2rem;line-height:18rem;opacity:.42;filter:saturate(.85);pointer-events:none}.min-h-screen:before{left:-1.2rem;transform:rotate(-8deg)}.min-h-screen:after{right:-1.2rem;transform:rotate(8deg)}
-.min-h-screen>header,.min-h-screen>main,.min-h-screen>footer{position:relative;z-index:2}
-.min-h-screen:before,.min-h-screen:after{z-index:20!important;display:block!important;visibility:visible!important}.min-h-screen>header,.min-h-screen>main,.min-h-screen>footer{z-index:2}
+.min-h-screen>main,.min-h-screen>footer{position:relative;z-index:2}.min-h-screen>header{z-index:40}
+.min-h-screen:before,.min-h-screen:after{z-index:20!important;display:block!important;visibility:visible!important}.min-h-screen>main,.min-h-screen>footer{z-index:2}
 .min-h-screen,body{overflow-x:hidden}.min-h-screen:before{left:0!important}.min-h-screen:after{right:0!important}
 .min-h-screen:before,.min-h-screen:after{width:4rem;overflow:hidden}
 .min-h-screen #about,.min-h-screen #packages,.min-h-screen #quote,.min-h-screen .zg-testimonials,.min-h-screen #contact{position:relative;overflow:hidden}.min-h-screen #about:before,.min-h-screen #packages:before,.min-h-screen #quote:before,.min-h-screen .zg-testimonials:before,.min-h-screen #contact:before{content:'🌸  🌸';position:absolute;z-index:1;left:.4rem;top:.5rem;color:#ee91a4;font-size:2.4rem;line-height:1.1;opacity:.5;pointer-events:none}.min-h-screen #about>*,.min-h-screen #packages>*,.min-h-screen #quote>*,.min-h-screen .zg-testimonials>*,.min-h-screen #contact>*{position:relative;z-index:2}
